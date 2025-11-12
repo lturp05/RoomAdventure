@@ -118,10 +118,11 @@ class RoomAdventure {
         Room room2 = new Room("Room 2");
         Room room3 = new Room("Room 3");
         Room room4 = new Room("Room 4");
+        Room room5 = new Room("Room 5");
 
         // Room 1
-        String[] room1ExitDirections = {"east", "south", "north"}; // declaring an array
-        Room[]   room1ExitDestinations = {room2, room3, room4};
+        String[] room1ExitDirections = {"east", "south", "north", "west"}; // declaring an array
+        Room[]   room1ExitDestinations = {room2, room3, room4, room5};
 
         String[] room1Items = {"chair", "desk"};
         String[] room1ItemDescriptions = {
@@ -174,7 +175,7 @@ class RoomAdventure {
         String[] room4Items = {"painting", "safe"};
         String[] room4ItemDescriptions = {
         "A painting of a mysterious figure.",
-        "A locked safe. It might open with the right key."
+        "A locked safe."
         };
 
      String[] room4Grabbables = {}; // none
@@ -184,6 +185,23 @@ class RoomAdventure {
         room4.setItems(room4Items);
         room4.setItemDescriptions(room4ItemDescriptions);
         room4.setGrabbables(room4Grabbables);
+
+        // room 5
+        String[] room5ExitDirections = {"east"};
+        Room[] room5ExitDestinations = {room1};
+        String[] room5Items = {"window", "chest"};
+        String[] room5ItemDescriptions = {
+        "The windows show a beautiful view.",
+        "A wooden chest that looks very old."
+        };
+        String[] room5Grabbables = {"gem"};
+
+        room5.setExitDirections(room5ExitDirections);
+        room5.setExitDestinations(room5ExitDestinations);
+        room5.setItems(room5Items);
+        room5.setItemDescriptions(room5ItemDescriptions);
+        room5.setGrabbables(room5Grabbables);
+
         currentRoom = room1;
     }
 
