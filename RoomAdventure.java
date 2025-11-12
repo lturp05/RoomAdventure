@@ -23,6 +23,7 @@ class RoomAdventure {
             // for loops
             for (int i = 0; i < inventory.length; i++){
                 System.out.print(inventory[i] + " ");
+
             }
 
 
@@ -32,6 +33,17 @@ class RoomAdventure {
             // taking input
             Scanner s = new Scanner(System.in);
             String input = s.nextLine();
+
+            // a quit command so the user can quit the game
+            if (input.equalsIgnoreCase("quit")) {
+                System.out.println("Goodbye! Thanks for playing.");
+                break; // exits the while loop and ends the game
+}
+            // a help command so the user knows the verbs
+            if (input.equalsIgnoreCase("help")) {
+                System.out.println("Valid commands:\n go [direction]\n look [item]\n take [item]");
+                continue;
+            }
             
             // .split() takes a string and turns it into an array
             // each item is the array is divided by the arg in split()
@@ -60,10 +72,12 @@ class RoomAdventure {
             System.out.println(status);
             
                     
-            
         }
+        }
+    
+    
 
-    }
+    
 
     private static void handleGo(String noun){
         status = "I don't see that room";
